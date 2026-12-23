@@ -424,7 +424,7 @@ setMethod(f="getAICc",signature="hydroState",definition=function(.Object)
 
   # Calculate small sample size correction.
   n <- nrow(getQhat(.Object@Qhat.object, .Object@input.data))
-  corr <- 2*np*(np + 1)/(n - np - 1)
+  corr <- np*(np + 1)/(n - np - 1)
 
   return(2*(nll+np+corr))
 }
